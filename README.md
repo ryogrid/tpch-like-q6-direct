@@ -155,3 +155,6 @@ OpenBLASは、OpenMPを使うビルド（`libopenblas-openmp-dev`）をおすす
 - データ生成ツールはdbgenそのものではないので、結果はTPCの公式な測定値としては使えません。
 
 ファイル形式やビルドの細かい設定は、それぞれのディレクトリ内のREADME.mdにあります。
+
+## PGとの比較
+- [PostgreSQLでのTPC-H Q6の計測（SF 10）](./PG_Q6.md)

@@ -1,0 +1,36 @@
+                                                                 version                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+(1 row)
+
+              name               |            setting             | unit |       source       
+---------------------------------+--------------------------------+------+--------------------
+ DateStyle                       | ISO, MDY                       |      | configuration file
+ TimeZone                        | Etc/UTC                        |      | configuration file
+ application_name                | psql                           |      | client
+ autovacuum                      | off                            |      | configuration file
+ checkpoint_timeout              | 86400                          | s    | configuration file
+ default_text_search_config      | pg_catalog.english             |      | configuration file
+ dynamic_shared_memory_type      | posix                          |      | configuration file
+ fsync                           | on                             |      | default
+ huge_pages                      | try                            |      | default
+ jit                             | on                             |      | default
+ lc_messages                     | C.UTF-8                        |      | configuration file
+ lc_monetary                     | C.UTF-8                        |      | configuration file
+ lc_numeric                      | C.UTF-8                        |      | configuration file
+ lc_time                         | C.UTF-8                        |      | configuration file
+ listen_addresses                |                                |      | configuration file
+ log_checkpoints                 | on                             |      | configuration file
+ log_timezone                    | Etc/UTC                        |      | configuration file
+ max_connections                 | 100                            |      | configuration file
+ max_parallel_workers            | 8                              |      | default
+ max_parallel_workers_per_gather | 3                              |      | client
+ max_wal_size                    | 102400                         | MB   | configuration file
+ max_worker_processes            | 8                              |      | default
+ min_wal_size                    | 80                             | MB   | configuration file
+ port                            | 5544                           |      | configuration file
+ shared_buffers                  | 1310720                        | 8kB  | configuration file
+ ssl_ciphers                     | !kDHE:HIGH:MEDIUM:+3DES:!aNULL |      | configuration file
+ work_mem                        | 10485760                       | kB   | configuration file
+(27 rows)
+

@@ -1,0 +1,7 @@
+answer   : 1230113636.0101 (23 times), rounded 1230113636.0101
+warm-up  : 1263.915 1200.336 1232.410 ms (excluded)
+runs     : 20
+mean     : 1037.367 ms
+median   : 1079.251 ms
+min      : 888.845 ms
+max      : 1177.825 ms

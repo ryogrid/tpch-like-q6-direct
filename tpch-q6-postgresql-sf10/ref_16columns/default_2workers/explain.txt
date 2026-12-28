@@ -1,0 +1,41 @@
+Finalize Aggregate  (cost=1720681.07..1720681.08 rows=1 width=32) (actual time=1956.480..1998.221 rows=1 loops=1)
+  Output: sum((l_extendedprice * l_discount))
+  Buffers: shared hit=1154968
+  ->  Gather  (cost=1720680.85..1720681.06 rows=2 width=32) (actual time=1956.260..1998.200 rows=3 loops=1)
+        Output: (PARTIAL sum((l_extendedprice * l_discount)))
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1154968
+        ->  Partial Aggregate  (cost=1719680.85..1719680.86 rows=1 width=32) (actual time=1943.821..1943.822 rows=1 loops=3)
+              Output: PARTIAL sum((l_extendedprice * l_discount))
+              Buffers: shared hit=1154968
+              Worker 0:  actual time=1937.652..1937.653 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.484 ms, Inlining 55.677 ms, Optimization 33.852 ms, Emission 23.519 ms, Total 113.531 ms
+                Buffers: shared hit=381495
+              Worker 1:  actual time=1937.800..1937.801 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.518 ms, Inlining 58.635 ms, Optimization 33.529 ms, Emission 22.633 ms, Total 115.315 ms
+                Buffers: shared hit=385805
+              ->  Parallel Seq Scan on public.lineitem  (cost=0.00..1717304.58 rows=475255 width=12) (actual time=119.395..1849.584 rows=379755 loops=3)
+                    Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+                    Filter: ((lineitem.l_shipdate >= '1994-01-01'::date) AND (lineitem.l_shipdate < '1995-01-01'::date) AND (lineitem.l_discount >= 0.05) AND (lineitem.l_discount <= 0.07) AND (lineitem.l_quantity < '24'::numeric))
+                    Rows Removed by Filter: 19615596
+                    Buffers: shared hit=1154968
+                    Worker 0:  actual time=113.038..1842.938 rows=377038 loops=1
+                      Buffers: shared hit=381495
+                    Worker 1:  actual time=114.799..1843.657 rows=379759 loops=1
+                      Buffers: shared hit=385805
+Settings: work_mem = '10GB'
+Planning:
+  Buffers: shared hit=56
+Planning Time: 0.370 ms
+JIT:
+  Functions: 17
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.475 ms, Inlining 176.445 ms, Optimization 106.763 ms, Emission 74.884 ms, Total 359.566 ms
+Execution Time: 2012.317 ms

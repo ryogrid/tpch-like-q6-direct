@@ -1,0 +1,100 @@
+Sun Dec 27 19:09:58 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Processor @ 2.10GHz
+L2 cache:                                8 MiB (4 instances)
+L3 cache:                                260 MiB (1 instance)
+== OpenMP版 4 threads
+file       : ../sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+load       : 339.720 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 72.840258 ms
+run 2      : 74.133750 ms
+run 3      : 73.539948 ms
+run 4      : 73.554188 ms
+run 5      : 73.409391 ms
+run 6      : 73.516549 ms
+run 7      : 73.392730 ms
+run 8      : 73.399785 ms
+run 9      : 73.081405 ms
+run 10     : 73.185338 ms
+run 11     : 73.732216 ms
+run 12     : 73.686549 ms
+run 13     : 74.379528 ms
+run 14     : 73.032769 ms
+run 15     : 73.775395 ms
+run 16     : 73.142336 ms
+run 17     : 73.200285 ms
+run 18     : 72.781879 ms
+run 19     : 73.960116 ms
+run 20     : 72.986524 ms
+Q6 time    : mean 73.436547 ms, median 73.404588 ms, min 72.781879 ms, max 74.379528 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== OpenMP版 3 threads
+file       : ../sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 3
+load       : 324.663 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 75.410773 ms
+run 2      : 74.839305 ms
+run 3      : 74.247222 ms
+run 4      : 73.913947 ms
+run 5      : 74.042401 ms
+run 6      : 85.932170 ms
+run 7      : 90.257932 ms
+run 8      : 89.830145 ms
+run 9      : 89.491843 ms
+run 10     : 89.246412 ms
+run 11     : 90.445753 ms
+run 12     : 89.655334 ms
+run 13     : 94.873094 ms
+run 14     : 94.809627 ms
+run 15     : 93.009160 ms
+run 16     : 92.937980 ms
+run 17     : 79.762556 ms
+run 18     : 76.535108 ms
+run 19     : 75.566162 ms
+run 20     : 74.300547 ms
+Q6 time    : mean 83.955374 ms, median 87.589291 ms, min 73.913947 ms, max 94.873094 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== DDOT版 pack 4 threads
+file       : ../sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+BLAS       : OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_OPENMP Cooperlake MAX_THREADS=64, up to 4 threads
+mode       : pack
+load       : 255.217 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+DDOT length: 1139264
+run 1      : 72.697075 ms (filter 72.436311, ddot 0.260764)
+run 2      : 72.320692 ms (filter 71.989713, ddot 0.330979)
+run 3      : 72.049819 ms (filter 71.745204, ddot 0.304615)
+run 4      : 69.610485 ms (filter 69.325860, ddot 0.284625)
+run 5      : 72.182498 ms (filter 71.917438, ddot 0.265060)
+run 6      : 72.533359 ms (filter 72.276694, ddot 0.256665)
+run 7      : 71.735522 ms (filter 71.415751, ddot 0.319771)
+run 8      : 72.333277 ms (filter 72.037616, ddot 0.295661)
+run 9      : 65.858691 ms (filter 65.576939, ddot 0.281752)
+run 10     : 62.450911 ms (filter 62.204561, ddot 0.246350)
+run 11     : 57.660144 ms (filter 57.440100, ddot 0.220044)
+run 12     : 60.061974 ms (filter 59.832671, ddot 0.229303)
+run 13     : 59.070975 ms (filter 58.829241, ddot 0.241734)
+run 14     : 58.976007 ms (filter 58.739346, ddot 0.236661)
+run 15     : 59.669154 ms (filter 59.396319, ddot 0.272835)
+run 16     : 60.452257 ms (filter 60.230738, ddot 0.221519)
+run 17     : 61.801481 ms (filter 61.578571, ddot 0.222910)
+run 18     : 58.707675 ms (filter 58.446055, ddot 0.261620)
+run 19     : 59.048740 ms (filter 58.772560, ddot 0.276180)
+run 20     : 61.149062 ms (filter 60.905245, ddot 0.243817)
+Q6 time    : mean 65.018490 ms, median 62.126196 ms, min 57.660144 ms, max 72.697075 ms
+  filter   : mean 64.754847 ms, median 61.891566 ms, min 57.440100 ms, max 72.436311 ms
+  ddot     : mean 0.263643 ms, median 0.261192 ms, min 0.220044 ms, max 0.330979 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)

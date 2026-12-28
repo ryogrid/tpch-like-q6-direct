@@ -1,0 +1,13 @@
+CREATE TABLE
+INSERT 0 59986052
+
+real	1m12.640s
+user	0m0.016s
+sys	0m0.010s
+VACUUM
+CHECKPOINT
+
+real	0m4.669s
+user	0m0.016s
+sys	0m0.010s
+exit 0

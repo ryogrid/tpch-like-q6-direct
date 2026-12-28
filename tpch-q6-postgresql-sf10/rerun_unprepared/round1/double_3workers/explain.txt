@@ -1,0 +1,49 @@
+Finalize Aggregate  (cost=782523.88..782523.89 rows=1 width=8) (actual time=852.105..869.222 rows=1 loops=1)
+  Output: sum((l_extendedprice * l_discount))
+  Buffers: shared hit=441074
+  ->  Gather  (cost=782523.56..782523.87 rows=3 width=8) (actual time=851.818..869.192 rows=4 loops=1)
+        Output: (PARTIAL sum((l_extendedprice * l_discount)))
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=441074
+        ->  Partial Aggregate  (cost=781523.56..781523.57 rows=1 width=8) (actual time=834.127..834.128 rows=1 loops=4)
+              Output: PARTIAL sum((l_extendedprice * l_discount))
+              Buffers: shared hit=441074
+              Worker 0:  actual time=831.962..831.964 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.427 ms, Inlining 60.873 ms, Optimization 22.523 ms, Emission 16.469 ms, Total 100.292 ms
+                Buffers: shared hit=109725
+              Worker 1:  actual time=826.538..826.539 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.407 ms, Inlining 57.732 ms, Optimization 21.737 ms, Emission 16.292 ms, Total 96.169 ms
+                Buffers: shared hit=110286
+              Worker 2:  actual time=826.538..826.539 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.409 ms, Inlining 57.732 ms, Optimization 21.737 ms, Emission 16.292 ms, Total 96.170 ms
+                Buffers: shared hit=109808
+              ->  Parallel Seq Scan on public.lineitem_double  (cost=0.00..779705.01 rows=363711 width=16) (actual time=100.858..817.659 rows=284816 loops=4)
+                    Output: l_quantity, l_extendedprice, l_discount, date_ok
+                    Filter: (lineitem_double.date_ok AND (lineitem_double.l_discount >= '0.05'::double precision) AND (lineitem_double.l_discount <= '0.07'::double precision) AND (lineitem_double.l_quantity < '24'::double precision))
+                    Rows Removed by Filter: 14711697
+                    Buffers: shared hit=441074
+                    Worker 0:  actual time=99.873..815.569 rows=282050 loops=1
+                      Buffers: shared hit=109725
+                    Worker 1:  actual time=95.741..810.410 rows=286066 loops=1
+                      Buffers: shared hit=110286
+                    Worker 2:  actual time=95.743..809.758 rows=283828 loops=1
+                      Buffers: shared hit=109808
+Settings: work_mem = '10GB', max_parallel_workers_per_gather = '3'
+Planning:
+  Buffers: shared hit=35
+Planning Time: 0.217 ms
+JIT:
+  Functions: 22
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.536 ms, Inlining 237.157 ms, Optimization 92.760 ms, Emission 73.548 ms, Total 405.001 ms
+Execution Time: 881.436 ms

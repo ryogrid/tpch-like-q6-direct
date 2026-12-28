@@ -1,0 +1,20 @@
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start.... done
+server started
+CREATE DATABASE
+CREATE TABLE
+COPY 59986052
+
+real	0m59.164s
+user	1m19.961s
+sys	0m20.926s
+CREATE EXTENSION
+CREATE EXTENSION
+VACUUM
+CHECKPOINT
+
+real	0m8.144s
+user	0m0.027s
+sys	0m0.003s
+exit 0

@@ -1,0 +1,41 @@
+Finalize Aggregate  (cost=947756.15..947756.16 rows=1 width=32) (actual time=1185.698..1214.489 rows=1 loops=1)
+  Output: sum((l_extendedprice * l_discount))
+  Buffers: shared hit=382128
+  ->  Gather  (cost=947755.93..947756.14 rows=2 width=32) (actual time=1185.502..1214.471 rows=3 loops=1)
+        Output: (PARTIAL sum((l_extendedprice * l_discount)))
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=382128
+        ->  Partial Aggregate  (cost=946755.93..946755.94 rows=1 width=32) (actual time=1167.859..1167.860 rows=1 loops=3)
+              Output: PARTIAL sum((l_extendedprice * l_discount))
+              Buffers: shared hit=382128
+              Worker 0:  actual time=1159.162..1159.163 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.503 ms, Inlining 64.395 ms, Optimization 27.166 ms, Emission 19.632 ms, Total 111.696 ms
+                Buffers: shared hit=139388
+              Worker 1:  actual time=1159.155..1159.157 rows=1 loops=1
+                JIT:
+                  Functions: 5
+                  Options: Inlining true, Optimization true, Expressions true, Deforming true
+                  Timing: Generation 0.504 ms, Inlining 64.396 ms, Optimization 27.166 ms, Emission 19.639 ms, Total 111.706 ms
+                Buffers: shared hit=117079
+              ->  Parallel Seq Scan on public.lineitem  (cost=0.00..944460.15 rows=459155 width=12) (actual time=105.144..1094.112 rows=379755 loops=3)
+                    Output: l_quantity, l_extendedprice, l_discount, l_shipdate
+                    Filter: ((lineitem.l_shipdate >= '1994-01-01'::date) AND (lineitem.l_shipdate < '1995-01-01'::date) AND (lineitem.l_discount >= 0.05) AND (lineitem.l_discount <= 0.07) AND (lineitem.l_quantity < '24'::numeric))
+                    Rows Removed by Filter: 19615596
+                    Buffers: shared hit=382128
+                    Worker 0:  actual time=111.235..1086.144 rows=415611 loops=1
+                      Buffers: shared hit=139388
+                    Worker 1:  actual time=111.230..1087.847 rows=348941 loops=1
+                      Buffers: shared hit=117079
+Settings: work_mem = '10GB'
+Planning:
+  Buffers: shared hit=56
+Planning Time: 0.443 ms
+JIT:
+  Functions: 17
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.310 ms, Inlining 179.043 ms, Optimization 77.653 ms, Emission 58.667 ms, Total 316.672 ms
+Execution Time: 1227.826 ms

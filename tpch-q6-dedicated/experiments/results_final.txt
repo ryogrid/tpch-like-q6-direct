@@ -1,0 +1,337 @@
+Mon Dec 28 00:23:00 UTC 2026
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+Model:                                   167
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+L1d cache:                               192 KiB (4 instances)
+L2 cache:                                8 MiB (4 instances)
+L3 cache:                                504 MiB (1 instance)
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== round 1 tpch-q6-openmp/q6_omp
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+load       : 196.567 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 45.577343 ms
+run 2      : 45.327011 ms
+run 3      : 45.251735 ms
+run 4      : 45.998821 ms
+run 5      : 45.681009 ms
+run 6      : 45.479688 ms
+run 7      : 45.692073 ms
+run 8      : 45.454868 ms
+run 9      : 45.554129 ms
+run 10     : 45.777728 ms
+run 11     : 46.995551 ms
+run 12     : 45.741127 ms
+run 13     : 45.606126 ms
+run 14     : 45.737188 ms
+run 15     : 45.913050 ms
+run 16     : 45.689722 ms
+run 17     : 45.804014 ms
+run 18     : 45.722588 ms
+run 19     : 45.762304 ms
+run 20     : 45.853105 ms
+Q6 time    : mean 45.730959 ms, median 45.707331 ms, min 45.251735 ms, max 46.995551 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 1 tpch-q6-ddot/q6_ddot
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+BLAS       : OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_OPENMP SkylakeX MAX_THREADS=64, up to 4 threads
+mode       : pack
+load       : 205.669 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+DDOT length: 1139264
+run 1      : 48.531890 ms (filter 48.314811, ddot 0.217079)
+run 2      : 48.938117 ms (filter 48.724813, ddot 0.213304)
+run 3      : 48.822847 ms (filter 48.609717, ddot 0.213130)
+run 4      : 48.254486 ms (filter 48.050398, ddot 0.204088)
+run 5      : 48.374854 ms (filter 48.169143, ddot 0.205711)
+run 6      : 48.291034 ms (filter 48.089279, ddot 0.201755)
+run 7      : 48.472991 ms (filter 48.230290, ddot 0.242701)
+run 8      : 49.267327 ms (filter 49.069020, ddot 0.198307)
+run 9      : 48.958544 ms (filter 48.721704, ddot 0.236840)
+run 10     : 48.526339 ms (filter 48.320129, ddot 0.206210)
+run 11     : 48.707169 ms (filter 48.495271, ddot 0.211898)
+run 12     : 55.834664 ms (filter 55.547533, ddot 0.287131)
+run 13     : 48.633044 ms (filter 48.382386, ddot 0.250658)
+run 14     : 48.575140 ms (filter 48.362809, ddot 0.212331)
+run 15     : 49.659306 ms (filter 49.412683, ddot 0.246623)
+run 16     : 49.071399 ms (filter 48.866050, ddot 0.205349)
+run 17     : 49.162437 ms (filter 48.952398, ddot 0.210039)
+run 18     : 48.305119 ms (filter 48.098570, ddot 0.206549)
+run 19     : 48.487394 ms (filter 48.283001, ddot 0.204393)
+run 20     : 48.404433 ms (filter 48.208688, ddot 0.195745)
+Q6 time    : mean 49.063927 ms, median 48.604092 ms, min 48.254486 ms, max 55.834664 ms
+  filter   : mean 48.845435 ms, median 48.372598 ms, min 48.050398 ms, max 55.547533 ms
+  ddot     : mean 0.218492 ms, median 0.210968 ms, min 0.195745 ms, max 0.287131 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 1 tpch-q6-dedicated/q6_dedicated
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+pages      : 2 MB requested
+load       : 129.704 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : dedicated 11.156308 ms
+run 2      : dedicated 10.970444 ms
+run 3      : dedicated 10.908156 ms
+run 4      : dedicated 10.921504 ms
+run 5      : dedicated 10.745036 ms
+run 6      : dedicated 10.884098 ms
+run 7      : dedicated 10.756285 ms
+run 8      : dedicated 10.586063 ms
+run 9      : dedicated 10.535156 ms
+run 10     : dedicated 10.632214 ms
+run 11     : dedicated 10.703675 ms
+run 12     : dedicated 10.551011 ms
+run 13     : dedicated 10.358914 ms
+run 14     : dedicated 10.422260 ms
+run 15     : dedicated 10.448512 ms
+run 16     : dedicated 10.386972 ms
+run 17     : dedicated 10.550902 ms
+run 18     : dedicated 10.397336 ms
+run 19     : dedicated 10.201735 ms
+run 20     : dedicated 10.450213 ms
+Q6 time    : mean 10.628340 ms, median 10.568537 ms, min 10.201735 ms, max 11.156308 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 2 tpch-q6-openmp/q6_omp
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+load       : 205.309 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 46.425627 ms
+run 2      : 45.750213 ms
+run 3      : 45.641439 ms
+run 4      : 45.919016 ms
+run 5      : 45.488226 ms
+run 6      : 45.825587 ms
+run 7      : 46.529015 ms
+run 8      : 45.959566 ms
+run 9      : 45.789913 ms
+run 10     : 45.790404 ms
+run 11     : 45.596451 ms
+run 12     : 45.456764 ms
+run 13     : 46.166189 ms
+run 14     : 45.576924 ms
+run 15     : 45.832794 ms
+run 16     : 45.672683 ms
+run 17     : 45.694942 ms
+run 18     : 46.419049 ms
+run 19     : 48.652704 ms
+run 20     : 45.541597 ms
+Q6 time    : mean 45.986455 ms, median 45.790159 ms, min 45.456764 ms, max 48.652704 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 2 tpch-q6-ddot/q6_ddot
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+BLAS       : OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_OPENMP SkylakeX MAX_THREADS=64, up to 4 threads
+mode       : pack
+load       : 210.067 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+DDOT length: 1139264
+run 1      : 48.208953 ms (filter 48.001814, ddot 0.207139)
+run 2      : 48.232207 ms (filter 47.990448, ddot 0.241759)
+run 3      : 48.504742 ms (filter 48.304255, ddot 0.200487)
+run 4      : 48.255351 ms (filter 48.046377, ddot 0.208974)
+run 5      : 48.671552 ms (filter 48.474169, ddot 0.197383)
+run 6      : 48.341294 ms (filter 48.142662, ddot 0.198632)
+run 7      : 49.344782 ms (filter 49.103203, ddot 0.241579)
+run 8      : 48.540737 ms (filter 48.338093, ddot 0.202644)
+run 9      : 49.036321 ms (filter 48.830733, ddot 0.205588)
+run 10     : 48.812863 ms (filter 48.605517, ddot 0.207346)
+run 11     : 48.171402 ms (filter 47.974351, ddot 0.197051)
+run 12     : 48.106809 ms (filter 47.909397, ddot 0.197412)
+run 13     : 48.434969 ms (filter 48.239357, ddot 0.195612)
+run 14     : 48.049281 ms (filter 47.852403, ddot 0.196878)
+run 15     : 49.090550 ms (filter 48.898275, ddot 0.192275)
+run 16     : 48.124044 ms (filter 47.933943, ddot 0.190101)
+run 17     : 48.066559 ms (filter 47.876544, ddot 0.190015)
+run 18     : 48.150777 ms (filter 47.959972, ddot 0.190805)
+run 19     : 47.995054 ms (filter 47.806455, ddot 0.188599)
+run 20     : 48.118216 ms (filter 47.928535, ddot 0.189681)
+Q6 time    : mean 48.412823 ms, median 48.243779 ms, min 47.995054 ms, max 49.344782 ms
+  filter   : mean 48.210825 ms, median 48.024096 ms, min 47.806455 ms, max 49.103203 ms
+  ddot     : mean 0.201998 ms, median 0.197397 ms, min 0.188599 ms, max 0.241759 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 2 tpch-q6-dedicated/q6_dedicated
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+pages      : 2 MB requested
+load       : 131.289 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : dedicated 11.879895 ms
+run 2      : dedicated 11.707752 ms
+run 3      : dedicated 11.811638 ms
+run 4      : dedicated 11.485496 ms
+run 5      : dedicated 11.455174 ms
+run 6      : dedicated 11.457927 ms
+run 7      : dedicated 11.118723 ms
+run 8      : dedicated 11.003111 ms
+run 9      : dedicated 10.899224 ms
+run 10     : dedicated 10.970470 ms
+run 11     : dedicated 10.847169 ms
+run 12     : dedicated 10.824214 ms
+run 13     : dedicated 10.850435 ms
+run 14     : dedicated 10.709291 ms
+run 15     : dedicated 10.520085 ms
+run 16     : dedicated 10.545436 ms
+run 17     : dedicated 10.584907 ms
+run 18     : dedicated 10.540269 ms
+run 19     : dedicated 10.520337 ms
+run 20     : dedicated 10.560154 ms
+Q6 time    : mean 11.014585 ms, median 10.874830 ms, min 10.520085 ms, max 11.879895 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 3 tpch-q6-openmp/q6_omp
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+load       : 207.024 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 46.243782 ms
+run 2      : 46.680983 ms
+run 3      : 45.748119 ms
+run 4      : 55.674545 ms
+run 5      : 49.785808 ms
+run 6      : 45.869704 ms
+run 7      : 45.923213 ms
+run 8      : 45.543485 ms
+run 9      : 45.329704 ms
+run 10     : 45.851260 ms
+run 11     : 45.462684 ms
+run 12     : 45.300479 ms
+run 13     : 45.286843 ms
+run 14     : 45.191933 ms
+run 15     : 44.988399 ms
+run 16     : 45.449380 ms
+run 17     : 46.359164 ms
+run 18     : 46.828280 ms
+run 19     : 45.604695 ms
+run 20     : 45.343285 ms
+Q6 time    : mean 46.423287 ms, median 45.676407 ms, min 44.988399 ms, max 55.674545 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 3 tpch-q6-ddot/q6_ddot
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+BLAS       : OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_OPENMP SkylakeX MAX_THREADS=64, up to 4 threads
+mode       : pack
+load       : 203.106 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+DDOT length: 1139264
+run 1      : 48.365271 ms (filter 48.102239, ddot 0.263032)
+run 2      : 48.797702 ms (filter 48.587465, ddot 0.210237)
+run 3      : 48.818767 ms (filter 48.611566, ddot 0.207201)
+run 4      : 48.164892 ms (filter 47.962604, ddot 0.202288)
+run 5      : 48.414613 ms (filter 48.185491, ddot 0.229122)
+run 6      : 48.327643 ms (filter 48.126231, ddot 0.201412)
+run 7      : 48.091242 ms (filter 47.891536, ddot 0.199706)
+run 8      : 47.983352 ms (filter 47.785945, ddot 0.197407)
+run 9      : 47.848303 ms (filter 47.655621, ddot 0.192682)
+run 10     : 47.817888 ms (filter 47.597470, ddot 0.220418)
+run 11     : 48.225015 ms (filter 48.030947, ddot 0.194068)
+run 12     : 48.089396 ms (filter 47.896744, ddot 0.192652)
+run 13     : 48.177815 ms (filter 47.984622, ddot 0.193193)
+run 14     : 47.985816 ms (filter 47.793202, ddot 0.192614)
+run 15     : 48.452509 ms (filter 48.250406, ddot 0.202103)
+run 16     : 48.080198 ms (filter 47.890295, ddot 0.189903)
+run 17     : 48.419717 ms (filter 48.230301, ddot 0.189416)
+run 18     : 47.993253 ms (filter 47.802396, ddot 0.190857)
+run 19     : 48.601985 ms (filter 48.410257, ddot 0.191728)
+run 20     : 47.825236 ms (filter 47.640232, ddot 0.185004)
+Q6 time    : mean 48.224031 ms, median 48.171354 ms, min 47.817888 ms, max 48.818767 ms
+  filter   : mean 48.021779 ms, median 47.973613 ms, min 47.597470 ms, max 48.611566 ms
+  ddot     : mean 0.202252 ms, median 0.195737 ms, min 0.185004 ms, max 0.263032 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== round 3 tpch-q6-dedicated/q6_dedicated
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+pages      : 2 MB requested
+load       : 140.775 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : dedicated 11.121152 ms
+run 2      : dedicated 11.061594 ms
+run 3      : dedicated 11.066880 ms
+run 4      : dedicated 11.066912 ms
+run 5      : dedicated 10.953028 ms
+run 6      : dedicated 10.937247 ms
+run 7      : dedicated 11.032737 ms
+run 8      : dedicated 10.975965 ms
+run 9      : dedicated 10.855339 ms
+run 10     : dedicated 10.766893 ms
+run 11     : dedicated 10.754298 ms
+run 12     : dedicated 10.830409 ms
+run 13     : dedicated 10.629738 ms
+run 14     : dedicated 10.572213 ms
+run 15     : dedicated 10.644319 ms
+run 16     : dedicated 10.727937 ms
+run 17     : dedicated 10.560018 ms
+run 18     : dedicated 10.548111 ms
+run 19     : dedicated 10.449200 ms
+run 20     : dedicated 10.473066 ms
+Q6 time    : mean 10.801353 ms, median 10.798651 ms, min 10.449200 ms, max 11.121152 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+== alternating (-c)
+file       : sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+pages      : 2 MB requested
+load       : 125.405 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : dedicated 11.381707 ms openmp 44.841422 ms ddot-pack 45.544071 ms
+run 2      : dedicated 11.432476 ms openmp 44.352077 ms ddot-pack 45.436862 ms
+run 3      : dedicated 11.431525 ms openmp 44.254949 ms ddot-pack 45.749115 ms
+run 4      : dedicated 11.799861 ms openmp 45.244666 ms ddot-pack 45.437783 ms
+run 5      : dedicated 11.440074 ms openmp 44.171952 ms ddot-pack 45.785609 ms
+run 6      : dedicated 11.292727 ms openmp 44.204330 ms ddot-pack 45.438078 ms
+run 7      : dedicated 11.349887 ms openmp 44.610035 ms ddot-pack 45.634359 ms
+run 8      : dedicated 11.476690 ms openmp 44.523880 ms ddot-pack 45.770069 ms
+run 9      : dedicated 11.754869 ms openmp 44.946967 ms ddot-pack 45.554984 ms
+run 10     : dedicated 11.427852 ms openmp 44.288714 ms ddot-pack 45.280563 ms
+run 11     : dedicated 11.357673 ms openmp 44.127824 ms ddot-pack 45.673406 ms
+run 12     : dedicated 11.714627 ms openmp 44.684046 ms ddot-pack 45.630655 ms
+run 13     : dedicated 11.635375 ms openmp 44.823060 ms ddot-pack 45.370539 ms
+run 14     : dedicated 11.592724 ms openmp 45.564226 ms ddot-pack 45.532978 ms
+run 15     : dedicated 11.448952 ms openmp 44.983731 ms ddot-pack 46.006695 ms
+run 16     : dedicated 11.643107 ms openmp 45.178834 ms ddot-pack 46.255874 ms
+run 17     : dedicated 11.645707 ms openmp 44.337593 ms ddot-pack 45.802260 ms
+run 18     : dedicated 11.576772 ms openmp 44.457901 ms ddot-pack 45.526656 ms
+run 19     : dedicated 11.249801 ms openmp 44.593859 ms ddot-pack 45.511141 ms
+run 20     : dedicated 11.768205 ms openmp 44.693274 ms ddot-pack 45.679531 ms
+[dedicated]
+Q6 time    : mean 11.521031 ms, median 11.462821 ms, min 11.249801 ms, max 11.799861 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+[openmp]
+Q6 time    : mean 44.644167 ms, median 44.601947 ms, min 44.127824 ms, max 45.564226 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)
+[ddot-pack]
+Q6 time    : mean 45.631061 ms, median 45.592820 ms, min 45.280563 ms, max 46.255874 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)

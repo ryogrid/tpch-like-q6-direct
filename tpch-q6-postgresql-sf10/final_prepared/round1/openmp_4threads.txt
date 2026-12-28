@@ -1,0 +1,29 @@
+file       : ../sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+load       : 256.755 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+run 1      : 61.558560 ms
+run 2      : 61.475959 ms
+run 3      : 62.142742 ms
+run 4      : 62.828132 ms
+run 5      : 61.475899 ms
+run 6      : 62.086346 ms
+run 7      : 62.572093 ms
+run 8      : 61.451198 ms
+run 9      : 61.671253 ms
+run 10     : 61.747135 ms
+run 11     : 62.226660 ms
+run 12     : 63.404092 ms
+run 13     : 62.601607 ms
+run 14     : 62.911442 ms
+run 15     : 64.562131 ms
+run 16     : 63.813809 ms
+run 17     : 64.114152 ms
+run 18     : 62.361145 ms
+run 19     : 62.938508 ms
+run 20     : 63.201944 ms
+Q6 time    : mean 62.557240 ms, median 62.466619 ms, min 61.451198 ms, max 64.562131 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)

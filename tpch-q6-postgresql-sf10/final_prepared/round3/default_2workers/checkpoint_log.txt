@@ -1,0 +1,6 @@
+2026-12-27 19:08:47.426 UTC [16283] LOG:  checkpoint starting: immediate force wait
+2026-12-27 19:08:47.962 UTC [16283] LOG:  checkpoint complete: wrote 3039 buffers (0.2%); 0 WAL file(s) added, 0 removed, 127 recycled; write=0.043 s, sync=0.469 s, total=0.536 s; sync files=306, longest=0.238 s, average=0.002 s; distance=2080257 kB, estimate=2080257 kB; lsn=0/804817A0, redo lsn=0/80481768
+2026-12-27 19:10:12.751 UTC [16283] LOG:  checkpoint starting: shutdown immediate
+2026-12-27 19:10:12.773 UTC [16283] LOG:  checkpoint complete: wrote 10 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.021 s, sync=0.001 s, total=0.024 s; sync files=5, longest=0.001 s, average=0.001 s; distance=14 kB, estimate=1872233 kB; lsn=0/80485348, redo lsn=0/80485348
+2026-12-27 22:14:08.311 UTC [22524] LOG:  checkpoint starting: immediate force wait
+2026-12-27 22:14:09.850 UTC [22524] LOG:  checkpoint complete: wrote 441119 buffers (33.7%); 0 WAL file(s) added, 0 removed, 297 recycled; write=1.468 s, sync=0.021 s, total=1.539 s; sync files=25, longest=0.020 s, average=0.001 s; distance=4876652 kB, estimate=4876652 kB; lsn=1/A9EE03F0, redo lsn=1/A9EE03B8

@@ -1,0 +1,34 @@
+file       : ../sf10.bin
+scale      : 10
+rows       : 59986052
+threads    : 4
+BLAS       : OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_OPENMP SkylakeX MAX_THREADS=64, up to 4 threads
+mode       : pack
+load       : 255.905 ms (not included in the times below)
+runs       : 20 (after 1 warm-up)
+DDOT length: 1139264
+run 1      : 66.105344 ms (filter 65.612159, ddot 0.493185)
+run 2      : 64.069270 ms (filter 63.601138, ddot 0.468132)
+run 3      : 65.691169 ms (filter 65.218211, ddot 0.472958)
+run 4      : 66.720297 ms (filter 66.189419, ddot 0.530878)
+run 5      : 66.029028 ms (filter 65.500030, ddot 0.528998)
+run 6      : 66.371396 ms (filter 65.878776, ddot 0.492620)
+run 7      : 65.446287 ms (filter 64.923366, ddot 0.522921)
+run 8      : 66.278535 ms (filter 65.708072, ddot 0.570463)
+run 9      : 67.290314 ms (filter 66.808442, ddot 0.481872)
+run 10     : 65.221779 ms (filter 64.759614, ddot 0.462165)
+run 11     : 66.794181 ms (filter 66.323890, ddot 0.470291)
+run 12     : 67.327129 ms (filter 66.790512, ddot 0.536617)
+run 13     : 66.085056 ms (filter 65.561400, ddot 0.523656)
+run 14     : 65.740869 ms (filter 65.250868, ddot 0.490001)
+run 15     : 66.831667 ms (filter 66.321912, ddot 0.509755)
+run 16     : 65.983503 ms (filter 65.525814, ddot 0.457689)
+run 17     : 67.862754 ms (filter 67.361026, ddot 0.501728)
+run 18     : 65.529373 ms (filter 64.993431, ddot 0.535942)
+run 19     : 65.344646 ms (filter 64.820050, ddot 0.524596)
+run 20     : 64.696929 ms (filter 64.158024, ddot 0.538905)
+Q6 time    : mean 66.070976 ms, median 66.057042 ms, min 64.069270 ms, max 67.862754 ms
+  filter   : mean 65.565308 ms, median 65.543607 ms, min 63.601138 ms, max 67.361026 ms
+  ddot     : mean 0.505669 ms, median 0.505741 ms, min 0.457689 ms, max 0.570463 ms
+revenue    : 1230113636.0101
+check      : OK (exact answer from generator: 1230113636.0101)

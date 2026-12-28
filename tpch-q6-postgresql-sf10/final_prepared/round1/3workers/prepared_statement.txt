@@ -1,0 +1,5 @@
+ name | generic_plans | custom_plans |                                                                           statement                                                                            
+------+---------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ q6   |            23 |            0 | PREPARE q6 AS SELECT SUM(l_extendedprice * l_discount) AS revenue FROM lineitem_double WHERE date_ok AND l_discount BETWEEN 0.05 AND 0.07 AND l_quantity < 24;
+(1 row)
+

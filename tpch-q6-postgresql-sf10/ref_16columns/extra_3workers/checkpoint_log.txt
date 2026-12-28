@@ -1,0 +1,2 @@
+2026-12-27 19:04:13.425 UTC [15710] LOG:  checkpoint starting: immediate force wait
+2026-12-27 19:04:14.125 UTC [15710] LOG:  checkpoint complete: wrote 3254 buffers (0.2%); 0 WAL file(s) added, 0 removed, 497 recycled; write=0.050 s, sync=0.575 s, total=0.700 s; sync files=312, longest=0.244 s, average=0.002 s; distance=8150598 kB, estimate=8150598 kB; lsn=1/F2C92BD8, redo lsn=1/F2C92BA0

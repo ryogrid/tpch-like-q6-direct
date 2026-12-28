@@ -1,0 +1,10 @@
+item                                         before          after
+checkpoints_timed                                 0              0
+checkpoints_req                                   3              3
+last_checkpoint_lsn                      1/A9EE03F0     1/A9EE03F0
+table_blocks_read_from_disk_or_os                 0              0
+table_blocks_hit_in_shared_buffers        142496930      153082706
+temp_files                                        0              0
+os_disk_sectors_read                       11746726       11746726
+pswpin                                            0              0
+pswpout                                           0              0

@@ -1,0 +1,17 @@
+ prewarmed_pages 
+-----------------
+          441074
+(1 row)
+
+--- before
+ table_pages | pages_in_shared_buffers | dirty | table_size 
+-------------+-------------------------+-------+------------
+      441074 |                  441074 |     0 | 3446 MB
+(1 row)
+
+--- after
+ table_pages | pages_in_shared_buffers | dirty | table_size 
+-------------+-------------------------+-------+------------
+      441074 |                  441074 |     0 | 3446 MB
+(1 row)
+

@@ -158,3 +158,6 @@ OpenBLASは、OpenMPを使うビルド（`libopenblas-openmp-dev`）をおすす
 
 ## PGとの比較
 - [PostgreSQLでのTPC-H Q6の計測（SF 10）](./PG_Q6.md)
+
+## さらに直接計算コードをチューニングしてみた
+- [コチラ](./OPTIMIZED_DEDICATED.md)
